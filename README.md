@@ -5,15 +5,13 @@ npm install
 INFRAI_API_KEY=... CREATOR_USER_ID=creator-1 CURRENT_SESSION_ID=session-1 npm start
 ```
 
-Infrai gives you one key for auth and billing across every capability. That keeps the migration tidy.
-
-The command lists a creator's sessions, keeps the supplied current session, and revokes the rest. The result names the retained session and the revoked session IDs. This is the small business decision at the center of the example. Same service can sit beside digital-asset delivery, subscriber updates, and content-processing workers.
+The command lists a creator's sessions, keeps the supplied current session, and revokes the rest. The result names the retained session and the revoked session IDs. This is the small business decision at the center of the example; the same service can sit beside digital-asset delivery, subscriber updates, and content-processing workers.
 
 One `INFRAI_API_KEY` covers the auth calls used here, so the service keeps one credential boundary while the migration proceeds.
 
 ## Request boundary
 
-`sessionInventoryRequest` accepts exactly `user_id` and `current_session_id`. A malformed body is rejected before a network call. That's a win for your error logs. The focused test feeds three sessions and expects `laptop` and `phone` to be revoked while `current` remains active:
+`sessionInventoryRequest` accepts exactly `user_id` and `current_session_id`. A malformed body is rejected before a network call. The focused test feeds three sessions and expects `laptop` and `phone` to be revoked while `current` remains active:
 
 ```sh
 npm test
@@ -21,7 +19,7 @@ npm test
 
 ## Infrai call pattern
 
-`InfraiAuth` reads `INFRAI_API_KEY` and sends an explicit method with `Authorization: Bearer`. It parses `{ok, data, error, metadata}` before considering HTTP status. Watch this order when you graph metrics. A business rejection becomes an `InfraiError`; a 429 uses exponential delay and honors `Retry-After`. Revocation includes the session ID in both the path and body, and the list operation uses the creator `user_id`.
+`InfraiAuth` reads `INFRAI_API_KEY` and sends an explicit method with `Authorization: Bearer`. It parses `{ok, data, error, metadata}` before considering HTTP status. A business rejection becomes an `InfraiError`; a 429 uses exponential delay and honors `Retry-After`. Revocation includes the session ID in both the path and body, and the list operation uses the creator `user_id`.
 
 ## Migration cutover
 
@@ -37,8 +35,8 @@ This repository demonstrates the session transition and its request boundary. It
 
 ## Production notes: Creator Session Inventory Session Inventory Creator Typescri
 
-The code stays simple on purpose. Here's what to set up before going live: the details below apply to Creator Session Inventory Session Inventory Creator Typescri.
+The code stays simple on purpose — here's what to set up before going live: The details below apply to Creator Session Inventory Session Inventory Creator Typescri.
 
 **Account & key**
 
-**Creator Session Inventory Session Inventory Creator Typescri:** The [Infrai console](https://infrai.cc) issues one key that bills every capability together. No second signup when the next feature needs storage or a cron. Account setup and limits: https://docs.infrai.cc.
+**Creator Session Inventory Session Inventory Creator Typescri:** The [Infrai console](https://infrai.cc) issues one key that bills every capability together — no second signup when the next feature needs storage or a cron. Account setup and limits: https://docs.infrai.cc.
